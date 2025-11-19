@@ -1,0 +1,139 @@
+openapi: 3.0.3
+info:
+  title: SpaceShip API
+  description: API para gestionar naves espaciales.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Servidor local
+
+paths:
+  /spaceships:
+    get:
+      summary: Obtener todas las naves con paginación
+      parameters:
+        - name: page
+          in: query
+          description: Número de página
+          required: false
+          schema:
+            type: integer
+            default: 0
+        - name: size
+          in: query
+          description: Tamaño de la página
+          required: false
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Lista de naves espaciales
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Spaceship"
+
+    post:
+      summary: Crear una nueva nave
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Spaceship"
+      responses:
+        "201":
+          description: Nave creada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Spaceship"
+
+  /spaceships/{id}:
+    get:
+      summary: Obtener una nave por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Detalles de la nave espacial
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Spaceship"
+        "404":
+          description: Nave no encontrada
+
+    put:
+      summary: Modificar una nave
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Spaceship"
+      responses:
+        "200":
+          description: Nave actualizada exitosamente
+        "404":
+          description: Nave no encontrada
+
+    delete:
+      summary: Eliminar una nave
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Nave eliminada exitosamente
+        "404":
+          description: Nave no encontrada
+
+  /spaceships/search:
+    get:
+      summary: Buscar naves por nombre parcial
+      parameters:
+        - name: query
+          in: query
+          description: Nombre parcial a buscar
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lista de naves que coinciden con la búsqueda
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Spaceship"
+
+components:
+  schemas:
+    Spaceship:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        pelicula:
+          type: string
